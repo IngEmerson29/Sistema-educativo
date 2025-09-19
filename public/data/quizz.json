@@ -1,0 +1,12 @@
+[
+  {
+    "pregunta": "¿Cuál es la capital de Ecuador?",
+    "opciones": ["Lima", "Quito", "Bogotá", "Santiago"],
+    "respuesta": "Quito"
+  },
+  {
+    "pregunta": "¿Cuánto es 5 x 6?",
+    "opciones": ["30", "25", "20", "60"],
+    "respuesta": "30"
+  }
+]
