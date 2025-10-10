@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Flashcards</title>
+  <link href="/src/style.css" rel="stylesheet">
+  <style>
+    .card {
+      perspective: 1200px;
+      width: 22rem;
+      height: 14rem;
+    }
+
+    .inner {
+      transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+      position: relative;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .flip {
+      transform: rotateY(180deg);
+    }
+
+    .front,
+    .back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 600;
+      border-radius: 1rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .front {
+      background: linear-gradient(135deg, #6366f1, #a78bfa);
+      color: white;
+    }
+
+    .back {
+      background: linear-gradient(135deg, #fbbf24, #f87171);
+      color: white;
+      transform: rotateY(180deg);
+    }
+
+    .btn {
+      padding: 0.6rem 1.2rem;
+      border-radius: 0.6rem;
+      font-weight: 600;
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+
+<body class="bg-gradient-to-r from-indigo-100 via-purple-100 to-pink-100 min-h-screen flex flex-col items-center p-8">
+
+  <div class="flex justify-between items-center w-full max-w-2xl mb-6">
+
+    <h1 class="text-3xl font-extrabold text-indigo-700 drop-shadow">📚 Flashcards Interactivas</h1>
+    <button onclick="window.location.href='index.html'"
+      class="bg-green-500 hover:bg-green-600 cursor-pointer text-white px-4 py-2 rounded-lg shadow">
+      ⬅ Volver al menú
+    </button>
+  </div>
+  <div id="contenedor" class="card mb-6">
+    <div class="inner" id="flashcard">
+      <div class="front">Pregunta</div>
+      <div class="back">Respuesta</div>
+    </div>
+  </div>
+
+  <div class="flex gap-6">
+    <button id="anterior" class="btn bg-blue-500 cursor-pointer text-white hover:bg-blue-600">⬅ Anterior</button>
+    <button id="siguiente" class="btn bg-green-500 cursor-pointer text-white hover:bg-green-600">Siguiente ➡</button>
+  </div>
+
+  <script src="/src/logica/flashcards.js"></script>
+</body>
+
+</html>

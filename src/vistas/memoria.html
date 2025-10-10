@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Juego de Memoria</title>
+  <link href="/src/style.css" rel="stylesheet">
+</head>
+
+<body class="bg-gradient-to-r from-blue-200 via-indigo-200 to-purple-200 min-h-screen flex flex-col items-center p-6">
+
+  <h1 class="text-3xl font-bold mb-6">🧠 Juego de Memoria</h1>
+
+  <div id="tablero" class="grid grid-cols-4 gap-4"></div>
+  <div class="mt-6 flex gap-4">
+    <button onclick="location.reload()" class="bg-green-500 cursor-pointer hover:bg-green-600 text-white px-4 py-2 rounded-lg">🔄
+      Reiniciar</button>
+    <button onclick="window.location.href='index.html'"
+      class="bg-red-500 hover:bg-red-600 cursor-pointer text-white px-4 py-2 rounded-lg">🏠 Menú Principal</button>
+  </div>
+  <script src="/src/logica/memoria.js"></script>
+</body>
+
+</html>

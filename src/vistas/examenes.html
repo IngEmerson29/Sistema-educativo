@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Simulador de Exámenes</title>
+    <link href="/src/style.css" rel="stylesheet">
+</head>
+
+<body class="bg-gradient-to-r from-indigo-100 via-purple-100 to-pink-100 min-h-screen flex flex-col items-center p-8">
+
+    <div class="bg-white shadow-lg rounded-2xl p-6 w-full max-w-2xl">
+        <div class="flex justify-between items-center mb-6">
+
+            <h1 class="text-3xl font-extrabold text-center text-indigo-600">📄 Simulador de Exámenes</h1>
+            <button onclick="window.location.href='index.html'"
+                class="bg-green-500 hover:bg-green-600 cursor-pointer text-white px-4 py-2 rounded-lg shadow">
+                ⬅ Volver al menú
+            </button>
+        </div>
+        <div id="contenedor"></div>
+        <button id="finalizarBtn"
+            class="hidden mt-6 w-full bg-indigo-600 text-white py-2 px-4 rounded-lg hover:bg-indigo-700 transition">
+            Finalizar Examen
+        </button>
+        <div id="resultado" class="mt-6 hidden text-center"></div>
+    </div>
+
+    <script src="/src/logica/examenes.js"></script>
+</body>
+
+</html>
