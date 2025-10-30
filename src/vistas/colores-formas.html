@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Juego de Colores y Formas</title>
+  <link href="/src/style.css" rel="stylesheet" />
+</head>
+
+<body class="min-h-screen flex flex-col items-center justify-center bg-gradient-to-r from-yellow-200 via-pink-200 to-orange-200 p-6">
+
+  <div class="bg-white shadow-2xl rounded-3xl p-8 w-full max-w-xl text-center">
+    <h1 class="text-3xl font-extrabold text-pink-600 mb-8 drop-shadow-lg">
+      🎨 Colores y Formas 🟢🔵🔺
+    </h1>
+
+    <div id="contenedor">
+      <div id="pregunta" class="text-xl font-semibold text-gray-800 mb-6"></div>
+
+      <div id="opciones" class="flex flex-wrap justify-center gap-6 mb-6"></div>
+
+      <div id="mensaje" class="text-lg font-bold mb-4"></div>
+
+      <button id="siguienteBtn"
+        class="hidden bg-green-500 text-white px-6 py-2 rounded-xl text-lg hover:bg-green-600 transition-all">
+        Siguiente
+      </button>
+    </div>
+
+    <div id="final"
+      class="hidden flex flex-col items-center justify-center text-center gap-4 mt-6">
+      <h2 class="text-2xl font-bold text-green-600">🎊 ¡Has completado el juego!</h2>
+      <p class="text-lg text-gray-700">Eres un campeón 👏</p>
+      <button onclick="window.location.href='../../index.html'"
+        class="bg-blue-500 text-white px-6 py-2 rounded-xl text-lg hover:bg-blue-600 transition-all">
+        🔙 Volver al inicio
+      </button>
+    </div>
+  </div>
+
+  <script src="/src/logica/colores-formas.js"></script>
+</body>
+
+</html>

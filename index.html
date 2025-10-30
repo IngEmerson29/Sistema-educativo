@@ -10,20 +10,58 @@
 
 </head>
 
-<body>
-  <body class="bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center h-screen">
+<body
+  class="bg-gradient-to-r from-pink-100 via-yellow-100 to-blue-100 min-h-screen flex flex-col items-center justify-center p-6">
 
-  <div class="bg-white shadow-xl rounded-2xl p-10 text-center w-96">
-    <h1 class="text-3xl font-bold mb-6 text-gray-800">🎓 EduJuegos</h1>
-    <p class="text-gray-600 mb-6">Elige una opción para comenzar:</p>
+  <h1 class="text-4xl font-extrabold text-purple-600 mb-8 text-center drop-shadow-lg">
+    🎮 Sistema Educativo para Niños
+  </h1>
 
-    <div class="flex flex-col gap-4">
-      <a href="/src/vistas/quizz.html" class="bg-blue-500 text-white py-3 rounded-xl hover:bg-blue-600 transition">🎯 Kahoot / Quiz</a>
-      <a href="/src/vistas/memoria.html" class="bg-green-500 text-white py-3 rounded-xl hover:bg-green-600 transition">🧠 Juego de Memoria</a>
-      <a href="/src/vistas/examenes.html" class="bg-yellow-500 text-white py-3 rounded-xl hover:bg-yellow-600 transition">📄 Simulador de Exámenes</a>
-      <a href="/src/vistas/flashcards.html" class="bg-purple-500 text-white py-3 rounded-xl hover:bg-purple-600 transition">📚 Flashcards</a>
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full max-w-3xl">
+
+    <!-- 🐾 Juego 1 -->
+    <div onclick="abrirJuego('/src/vistas/memoria.html')"
+      class="bg-white rounded-2xl shadow-xl hover:scale-105 transition-transform cursor-pointer flex flex-col items-center p-6 border-4 border-pink-300">
+      <img src="/img/animal.png" alt="Juego de Memoria" class="w-28 h-24 mb-4">
+      <h2 class="text-xl font-bold text-pink-600">🐾 Memoria de Animales</h2>
+      <p class="text-gray-600 text-center mt-2">Encuentra las parejas de animales iguales.</p>
     </div>
+
+    <!-- 🔺 Juego 2 -->
+    <div onclick="abrirJuego('/src/vistas/colores-formas.html')"
+      class="bg-white rounded-2xl shadow-xl hover:scale-105 transition-transform cursor-pointer flex flex-col items-center p-6 border-4 border-yellow-300">
+      <img src="/img/colores.png" alt="Colores y Formas" class="w-28 h-24 mb-4">
+      <h2 class="text-xl font-bold text-yellow-600">🔺 Colores y Formas</h2>
+      <p class="text-gray-600 text-center mt-2">Aprende los colores y formas jugando.</p>
+    </div>
+
+    <!-- ✨ Juego 3 -->
+    <div onclick="abrirJuego('/src/vistas/palabras.html')"
+      class="bg-white rounded-2xl shadow-xl hover:scale-105 transition-transform cursor-pointer flex flex-col items-center p-6 border-4 border-blue-300">
+      <img src="/img/palabras.png" alt="Palabras Mágicas" class="w-24 h-24 mb-4">
+      <h2 class="text-xl font-bold text-blue-600">✨ Palabras Mágicas</h2>
+      <p class="text-gray-600 text-center mt-2">Asocia palabras con las imágenes correctas.</p>
+    </div>
+
+    <!-- ➕ Juego 4 -->
+    <div onclick="abrirJuego('/src/vistas/sumas.html')"
+      class="bg-white rounded-2xl shadow-xl hover:scale-105 transition-transform cursor-pointer flex flex-col items-center p-6 border-4 border-green-300">
+      <img src="/img/sumas.png" alt="Sumas Divertidas" class="w-24 h-24 mb-4">
+      <h2 class="text-xl font-bold text-green-600">➕ Sumas Divertidas</h2>
+      <p class="text-gray-600 text-center mt-2">Resuelve sumas sencillas de manera divertida.</p>
+    </div>
+
   </div>
+
+  <footer class="mt-10 text-gray-500 text-sm">
+    © 2025 - Proyecto Educativo Interactivo
+  </footer>
+
+  <script>
+    function abrirJuego(ruta) {
+      window.location.href = ruta;
+    }
+  </script>
 </body>
 
 </html>

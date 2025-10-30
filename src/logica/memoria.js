@@ -1,41 +1,75 @@
-fetch("/data/memoria.json")
-  .then(res => res.json())
-  .then(datos => {
-    let tablero = document.getElementById("tablero");
+const animales = [
+  "gato", "perro", "elefante", "leon",
+  "zorro", "tigre", "conejo", "oso"
+];
 
-    // Duplicar y mezclar cartas
-    let cartas = [...datos, ...datos]
-      .sort(() => Math.random() - 0.5);
+let seleccionadas = [];
+let bloqueado = false;
 
-    let seleccionadas = [];
-    let bloqueadas = false;
+const tablero = document.getElementById("tablero");
+const mensaje = document.getElementById("mensaje");
 
-    cartas.forEach((dato, i) => {
-      const card = document.createElement("div");
-      card.className = "w-32 h-24 bg-blue-400 text-white flex items-center justify-center rounded-lg cursor-pointer text-lg font-bold";
-      card.textContent = "?";
-      card.dataset.valor = dato.valor;
+function iniciarJuego() {
+  mensaje.classList.add("hidden");
+  tablero.innerHTML = "";
+  const cartas = [...animales, ...animales] // duplicamos las cartas
+    .sort(() => 0.5 - Math.random());
 
-      card.addEventListener("click", () => {
-        if (bloqueadas || card.classList.contains("acertada") || seleccionadas.includes(card)) return;
-
-        card.textContent = dato.texto;
-        seleccionadas.push(card);
-
-        if (seleccionadas.length === 2) {
-          bloqueadas = true;
-          setTimeout(() => {
-            if (seleccionadas[0].dataset.valor === seleccionadas[1].dataset.valor) {
-              seleccionadas.forEach(c => c.classList.add("acertada", "bg-green-500"));
-            } else {
-              seleccionadas.forEach(c => c.textContent = "?");
-            }
-            seleccionadas = [];
-            bloqueadas = false;
-          }, 800);
-        }
-      });
-
-      tablero.appendChild(card);
-    });
+  cartas.forEach(animal => {
+    const card = document.createElement("div");
+    card.classList.add("card");
+    card.innerHTML = `
+      <div class="inner" data-animal="${animal}">
+        <div class="front flex items-center justify-center text-3xl">❓</div>
+        <div class="back flex items-center justify-center">
+          <img src="/img/animales/${animal}.png" alt="${animal}" class="w-16 h-16">
+        </div>
+      </div>
+    `;
+    tablero.appendChild(card);
   });
+
+  document.querySelectorAll(".inner").forEach(c => c.addEventListener("click", girarCarta));
+}
+
+function girarCarta() {
+  if (bloqueado || this.classList.contains("acertada")) return;
+
+  this.classList.add("flip");
+  seleccionadas.push(this);
+
+  if (seleccionadas.length === 2) {
+    bloqueado = true;
+    const [c1, c2] = seleccionadas;
+    const a1 = c1.dataset.animal;
+    const a2 = c2.dataset.animal;
+
+    if (a1 === a2) {
+      c1.classList.add("acertada");
+      c2.classList.add("acertada");
+      seleccionadas = [];
+      bloqueado = false;
+      verificarVictoria();
+    } else {
+      setTimeout(() => {
+        c1.classList.remove("flip");
+        c2.classList.remove("flip");
+        seleccionadas = [];
+        bloqueado = false;
+      }, 1000);
+    }
+  }
+}
+
+function verificarVictoria() {
+  const todas = document.querySelectorAll(".inner");
+  const acertadas = document.querySelectorAll(".acertada");
+  if (todas.length === acertadas.length) {
+    mensaje.textContent = "🎉 ¡Muy bien! Has encontrado todas las parejas 🐾";
+    mensaje.classList.remove("hidden");
+  }
+}
+
+document.getElementById("reiniciar").addEventListener("click", iniciarJuego);
+
+iniciarJuego();

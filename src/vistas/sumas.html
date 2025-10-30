@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sumas Divertidas</title>
+  <script src="/src/logica/sumas.js" defer></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-b from-blue-200 to-blue-400 flex flex-col items-center justify-center min-h-screen">
+
+  <div class="bg-white shadow-xl rounded-2xl p-8 w-96 text-center">
+    <h1 class="text-3xl font-bold text-blue-600 mb-6">🧮 Sumas Divertidas</h1>
+
+    <div id="juego">
+      <p id="pregunta" class="text-2xl font-semibold mb-6">Cargando...</p>
+
+      <div class="flex flex-wrap justify-center gap-4 mb-6">
+        <button id="btn1" class="opcion bg-blue-500 text-white py-2 px-6 rounded-xl hover:bg-blue-600 transition"></button>
+        <button id="btn2" class="opcion bg-blue-500 text-white py-2 px-6 rounded-xl hover:bg-blue-600 transition"></button>
+        <button id="btn3" class="opcion bg-blue-500 text-white py-2 px-6 rounded-xl hover:bg-blue-600 transition"></button>
+      </div>
+
+      <p id="resultado" class="text-lg font-semibold text-gray-700 mb-4"></p>
+      <button id="volver" class="bg-gray-500 text-white py-2 px-6 rounded-xl hover:bg-gray-600 transition">Volver al inicio</button>
+    </div>
+  </div>
+
+</body>
+</html>
